@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ml5.js featureExtractor - Transfer Learning</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.10/p5.min.js"></script>
+    <script src="../../dist/ml5.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        padding: 20px;
+      }
+      .controls {
+        margin: 10px 0;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      #status {
+        margin: 10px 0;
+        padding: 8px;
+        background: #f0f0f0;
+        border-radius: 4px;
+        font-weight: bold;
+      }
+      #results {
+        margin: 10px 0;
+        padding: 8px;
+        background: #e8f5e9;
+        border-radius: 4px;
+        min-height: 40px;
+      }
+      #console-log {
+        margin-top: 20px;
+        padding: 10px;
+        background-color: #1e1e1e;
+        color: #00ff00;
+        font-family: monospace;
+        font-size: 12px;
+        height: 200px;
+        overflow-y: auto;
+        border-radius: 5px;
+        white-space: pre-wrap;
+        word-wrap: break-word;
+      }
+      #console-log .log-entry {
+        margin-bottom: 5px;
+        border-bottom: 1px solid #333;
+        padding-bottom: 5px;
+      }
+      #console-log .log-info { color: #00ff00; }
+      #console-log .log-warn { color: #ffcc00; }
+      #console-log .log-error { color: #ff4444; }
+      button { padding: 6px 12px; cursor: pointer; }
+      input[type="text"] { padding: 6px; width: 120px; }
+    </style>
+  </head>
+  <body>
+    <h1>ml5.js FeatureExtractor - Transfer Learning</h1>
+
+    <div class="controls">
+      <label>Task:</label>
+      <select id="taskInput">
+        <option value="classification" selected>Classification</option>
+        <option value="regression">Regression</option>
+      </select>
+      <label>Version:</label>
+      <select id="versionInput">
+        <option value="1" selected>1</option>
+        <option value="2">2</option>
+      </select>
+      <label>Alpha:</label>
+      <select id="alphaInput">
+        <option value="0.25">0.25</option>
+        <option value="0.5">0.5</option>
+        <option value="0.75">0.75</option>
+        <option value="1.0" selected>1.0</option>
+      </select>
+      <label>Epochs:</label>
+      <input type="number" id="epochsInput" value="20" min="1" step="1" style="width:60px" />
+      <label>Hidden Units:</label>
+      <input type="number" id="hiddenUnitsInput" value="100" min="1" step="1" style="width:60px" />
+      <label>Learning Rate:</label>
+      <input type="number" id="learningRateInput" value="0.0001" min="0" step="0.0001" style="width:80px" />
+      <label>Batch Size:</label>
+      <input type="number" id="batchSizeInput" value="0.4" min="0" max="1" step="0.1" style="width:60px" />
+      <button id="initBtn">Load MobileNet</button>
+    </div>
+
+    <div class="controls">
+      <button id="imageBtn">Choose Image</button>
+      <input type="file" id="imageInput" accept="image/*" hidden />
+      <input type="text" id="labelInput" placeholder="Label" />
+      <button id="addBtn" disabled>Add Image</button>
+      <button id="trainBtn" disabled>Train</button>
+      <button id="inferBtn" disabled>Classify</button>
+      <button id="saveBtn" disabled>Save Model</button>
+      <button id="loadBtn" disabled>Load Model</button>
+      <input type="file" id="loadInput" accept=".json,.bin" multiple hidden />
+    </div>
+
+    <div id="status">Loading MobileNet...</div>
+    <div id="results"></div>
+    <div id="canvas-container"></div>
+
+    <h2>Console Output:</h2>
+    <div id="console-log"></div>
+    <script src="sketch.js"></script>
+  </body>
+</html>
